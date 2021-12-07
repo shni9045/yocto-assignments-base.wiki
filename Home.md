@@ -14,7 +14,33 @@ Your qt5 project should have the following basic structure to be used with the q
 
 # Steps for implementation
 
+1) Write your Qt5 application in C++ (Standard can be C++14 or C++17) specific to your project application. To reduce the testing of the application by deploying, flashing, and running the image for every application change you make. One can use QtCreator IDE to compile and run the application natively before deploying on target hardware. However, one can face scalability issues depending on the display (see references).
+
+2) Setup the Yocto environment for the build -
+*  Host environment should be installed with necessary packages    
+>      sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib \
+>      build-essential chrpath socat cpio python3 python3-pip python3-pexpect \
+>      xz-utils debianutils iputils-ping python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev \
+>      pylint3 xterm
+*  Add yocto base from AESD assignment repo -
+>      git remote add yocto-assignments-base https://github.com/cu-ecen-5013/yocto-assignments-base.git
+>      git fetch yocto-assignments-base
+*  Merge with master branch 
+>      git merge yocto-assignments-base/master 
+*  Add necessary meta layers – 
+>      git submodule add https://git.yoctoproject.org/git/meta-raspberrypi meta-raspberrypi
+>      git submodule add https://git.openembedded.org/meta-openembedded meta-openembedded
+>      git submodule add git://git.yoctoproject.org/poky poky
+>      git submodule add https://github.com/meta-qt5/meta-qt5.git
+3) Create a recipe to install the Qt5 application on the target image. The recipe should inherit the qmake5 class which your Qt application will be compiled with. Ensure that you include all the modules necessary for the application with DEPENDS call.
+
+4) Modify build.sh script to accommodate the new meta layers and the GUI layer with the above recipe.
+
+
 
 
 # References
-[Link 1](https://github.com/cu-ecen-aeld/final-project-chth2844/wiki/Project-Schedule)
+[qmake](https://www.toptal.com/qt/vital-guide-qmake)   
+[Qt programming Basics](https://wiki.qt.io/Qt_for_Beginners)   
+[Qt scalability issues](https://doc.qt.io/qt-5/scalability.html)   
+[Yocto & Qt5](https://yoctoproject.blogspot.com/2020/10/yoctoqt5-hello-qt-part3-sdk.html)   

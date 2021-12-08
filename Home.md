@@ -12,9 +12,9 @@ Your qt5 project should have the following basic structure to be used with the q
    * .pro file - contains specifications for Qmake
 
 
-# Steps for implementation
+# Steps for Implementation
 
-1) Write your Qt5 application in C++ (Standard can be C++14 or C++17) specific to your project application. To reduce the testing of the application by deploying, flashing, and running the image for every application change you make. One can use QtCreator IDE to compile and run the application natively before deploying on target hardware. However, one can face scalability issues depending on the display (see references).
+1) Write your Qt5 application in C++ (Standard can be C++14 or C++17) specific to your project application. To reduce the testing of the application by deploying, flashing, and running the image for every application change you make, one can use QtCreator IDE to compile and run the application natively before deploying on target hardware. However, one can face scalability issues depending on the display (see references).
 
 2) Setup the Yocto environment for the build -
 *  Host environment should be installed with necessary packages    
